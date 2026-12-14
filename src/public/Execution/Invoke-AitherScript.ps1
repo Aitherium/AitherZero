@@ -423,10 +423,19 @@ function Invoke-AitherScript {
 
             # Handle piped script objects or multiple scripts
             $scriptsToRun = @()
-            if ($Script -is [PSCustomObject] -and $Script.Path) {
+            # [PSCustomObject] is an alias of [psobject], so `-is [PSCustomObject]` is TRUE for any
+            # PSObject-wrapped value - including the int 858 the binder makes of `0858` - and the
+            # bare `.Path` then throws PropertyNotFound under Set-StrictMode -Version Latest.
+            # Ask for the property instead of the type.
+            $pathProp = if ($null -ne $Script -and $Script -isnot [string] -and $Script -isnot [array]) {
+                $Script.PSObject.Properties['Path']
+            }
+            if ($pathProp -and $pathProp.Value) {
+                $numberProp = $Script.PSObject.Properties['Number']
+                $nameProp = $Script.PSObject.Properties['Name']
                 $scriptsToRun += @{
-                    Path = $Script.Path
-                    Id   = if ($Script.Number) { $Script.Number } else { $Script.Name }
+                    Path = $pathProp.Value
+                    Id   = if ($numberProp -and $numberProp.Value) { $numberProp.Value } elseif ($nameProp) { $nameProp.Value } else { $pathProp.Value }
                 }
             }
             elseif ($Script -is [array]) {

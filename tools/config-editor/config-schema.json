@@ -1,6 +1,6 @@
 {
   "generatedFrom": "automation-scripts",
-  "scriptCount": 75,
+  "scriptCount": 79,
   "categories": [
     {
       "category": "10-devtools",
@@ -12,7 +12,7 @@
     },
     {
       "category": "32-onboarding",
-      "scripts": 18
+      "scripts": 22
     },
     {
       "category": "60-monitoring",
@@ -1941,6 +1941,368 @@
       "configKeys": []
     },
     {
+      "id": "3275",
+      "name": "Install-AwzealInAwnix",
+      "category": "32-onboarding",
+      "file": "32-onboarding/3275_Install-AwzealInAwnix.ps1",
+      "synopsis": "Install CUDA 12.9 build deps, Rust, and build awzeal-d + CUDA/PLE libraries inside awnix (WSL2 or Linux).",
+      "params": [
+        {
+          "name": "DistroName",
+          "type": "s",
+          "enum": [],
+          "default": "awnix",
+          "mandatory": false,
+          "help": "WSL2 distro name on Windows (default: 'awnix'). Ignored on native Linux."
+        },
+        {
+          "name": "CudaArchs",
+          "type": "s",
+          "enum": [],
+          "default": "auto",
+          "mandatory": false,
+          "help": "CUDA SM architecture list (`'auto'`, `'89'`, `'120'`, `'89 120'`). Default: `'auto'`"
+        },
+        {
+          "name": "RepoUrl",
+          "type": "s",
+          "enum": [],
+          "default": "https://github.com/Aitherium/awzeal-core.git",
+          "mandatory": false,
+          "help": "Git URL for `awzeal-core` (default: 'https://github.com/Aitherium/awzeal-core.git')."
+        },
+        {
+          "name": "GitRef",
+          "type": "s",
+          "enum": [],
+          "default": "main",
+          "mandatory": false,
+          "help": "Branch, tag, or commit SHA to build (default: 'main')."
+        },
+        {
+          "name": "Prefix",
+          "type": "s",
+          "enum": [],
+          "default": "/opt/awzeal",
+          "mandatory": false,
+          "help": "Install prefix inside Linux/awnix (default: '/opt/awzeal')."
+        },
+        {
+          "name": "SrcDir",
+          "type": "s",
+          "enum": [],
+          "default": "/var/lib/aither/src/awzeal-core",
+          "mandatory": false,
+          "help": "Source checkout path inside Linux/awnix (default: '/var/lib/aither/src/awzeal-core')."
+        },
+        {
+          "name": "CudaVersion",
+          "type": "s",
+          "enum": [],
+          "default": "12-9",
+          "mandatory": false,
+          "help": "CUDA package stream for RHEL 9 / CentOS Stream 9 dnf packages (default: '12-9')."
+        },
+        {
+          "name": "ForceRebuild",
+          "type": "b",
+          "enum": [],
+          "default": null,
+          "mandatory": false,
+          "help": "Force clean rebuild even if `<Prefix>/BUILD_INFO.json` matches the current commit and SM arch."
+        },
+        {
+          "name": "DryRun",
+          "type": "b",
+          "enum": [],
+          "default": null,
+          "mandatory": false,
+          "help": "Print what would run without mutating the distro."
+        }
+      ],
+      "configKeys": []
+    },
+    {
+      "id": "3276",
+      "name": "Fetch-AitherZealModel",
+      "category": "32-onboarding",
+      "file": "32-onboarding/3276_Fetch-AitherZealModel.ps1",
+      "synopsis": "Download, SHA-256 verify, and reassemble AitherZeal-35B GGUF weights onto native awnix ext4 disk.",
+      "params": [
+        {
+          "name": "Model",
+          "type": "e",
+          "enum": [
+            "128e",
+            "256e",
+            "v2",
+            "v3"
+          ],
+          "default": "128e",
+          "mandatory": false,
+          "help": "AitherZeal model preset to fetch: `128e` (default), `256e`, `v2`, or `v3`."
+        },
+        {
+          "name": "DistroName",
+          "type": "s",
+          "enum": [],
+          "default": "awnix",
+          "mandatory": false,
+          "help": "WSL2 distro name on Windows (default: 'awnix'). Ignored on native Linux."
+        },
+        {
+          "name": "ModelDir",
+          "type": "s",
+          "enum": [],
+          "default": "/var/lib/aither/models/aitherzeal-35b",
+          "mandatory": false,
+          "help": "Destination directory on native Linux ext4 disk (default: '/var/lib/aither/models/aitherzeal-35b')."
+        },
+        {
+          "name": "ParallelJobs",
+          "type": "n",
+          "enum": [],
+          "default": "4",
+          "mandatory": false,
+          "help": "Concurrent part downloads via `xargs -P` (default: 4, clamped 1..8)."
+        },
+        {
+          "name": "KeepParts",
+          "type": "b",
+          "enum": [],
+          "default": null,
+          "mandatory": false,
+          "help": "Keep `.part*` chunk files after verified reassembly (default: remove parts to save disk)."
+        },
+        {
+          "name": "DryRun",
+          "type": "b",
+          "enum": [],
+          "default": null,
+          "mandatory": false,
+          "help": "Print exact release URLs, part count, byte size, and SHA-256 without downloading."
+        }
+      ],
+      "configKeys": []
+    },
+    {
+      "id": "3277",
+      "name": "Test-AwzealWsl",
+      "category": "32-onboarding",
+      "file": "32-onboarding/3277_Test-AwzealWsl.ps1",
+      "synopsis": "Live-verify awzeal-d inside awnix WSL2: localhost forwarding, batch=1 TPS, Eq.4 routing, and clean VRAM unload.",
+      "params": [
+        {
+          "name": "DistroName",
+          "type": "s",
+          "enum": [],
+          "default": "awnix",
+          "mandatory": false,
+          "help": "WSL2 distro name on Windows (default: 'awnix'). Ignored on native Linux."
+        },
+        {
+          "name": "Model",
+          "type": "e",
+          "enum": [
+            "128e",
+            "256e",
+            "v2",
+            "v3"
+          ],
+          "default": "128e",
+          "mandatory": false,
+          "help": "Model preset used to infer `-ModelPath` when omitted: `128e` (default), `256e`, `v2`, `v3`."
+        },
+        {
+          "name": "ModelPath",
+          "type": "s",
+          "enum": [],
+          "default": "",
+          "mandatory": false,
+          "help": "Explicit Linux path to the GGUF file inside `awnix`."
+        },
+        {
+          "name": "Prefix",
+          "type": "s",
+          "enum": [],
+          "default": "/opt/awzeal",
+          "mandatory": false,
+          "help": "Install prefix containing `bin/awzeal-d` and `out-bonsai/libawzeal_qwen4_v2.so` (default: '/opt/awzeal')."
+        },
+        {
+          "name": "Port",
+          "type": "n",
+          "enum": [],
+          "default": "8126",
+          "mandatory": false,
+          "help": "Loopback port `awzeal-d` binds to on `127.0.0.1` (default: 8126)."
+        },
+        {
+          "name": "MaxCtx",
+          "type": "n",
+          "enum": [],
+          "default": "32768",
+          "mandatory": false,
+          "help": "Maximum context length passed to `awzeal-d` (default: 32768)."
+        },
+        {
+          "name": "NSlots",
+          "type": "n",
+          "enum": [],
+          "default": "1",
+          "mandatory": false,
+          "help": "Concurrent KV slots passed to `awzeal-d` (default: 1)."
+        },
+        {
+          "name": "PleMode",
+          "type": "e",
+          "enum": [
+            "ssd-lru",
+            "auto",
+            "mmap",
+            "ram"
+          ],
+          "default": "ssd-lru",
+          "mandatory": false,
+          "help": "PLE residency mode: `ssd-lru` (default), `auto`, `mmap`, or `ram`."
+        },
+        {
+          "name": "PleCacheMb",
+          "type": "n",
+          "enum": [],
+          "default": "512",
+          "mandatory": false,
+          "help": "Fixed RAM cache budget in MiB when `-PleMode ssd-lru` (default: 512)."
+        },
+        {
+          "name": "Temperature",
+          "type": "n",
+          "enum": [],
+          "default": "0.2",
+          "mandatory": false,
+          "help": "Probe sampling temperature (default: 0.2)."
+        },
+        {
+          "name": "PresencePenalty",
+          "type": "n",
+          "enum": [],
+          "default": "1.0",
+          "mandatory": false,
+          "help": "Probe presence penalty (default: 1.0)."
+        },
+        {
+          "name": "TestEq4",
+          "type": "b",
+          "enum": [],
+          "default": "$true",
+          "mandatory": false,
+          "help": "Also run a per-request EMNLP 2026 Eq. 4 routing probe (`moe_top_k=16`, `moe_eq4_rescale=true`). Default: `$true`."
+        },
+        {
+          "name": "StartupTimeoutSec",
+          "type": "n",
+          "enum": [],
+          "default": "180",
+          "mandatory": false,
+          "help": "Seconds to wait for `/health` after launching `awzeal-d` (default: 180)."
+        },
+        {
+          "name": "KeepRunning",
+          "type": "b",
+          "enum": [],
+          "default": null,
+          "mandatory": false,
+          "help": "Leave `awzeal-d` running after verification instead of testing SIGTERM unload."
+        },
+        {
+          "name": "DryRun",
+          "type": "b",
+          "enum": [],
+          "default": null,
+          "mandatory": false,
+          "help": "Print the launch, probe, and unload commands without starting `awzeal-d`."
+        }
+      ],
+      "configKeys": []
+    },
+    {
+      "id": "3278",
+      "name": "Install-AwshAndConnectHosted",
+      "category": "32-onboarding",
+      "file": "32-onboarding/3278_Install-AwshAndConnectHosted.ps1",
+      "synopsis": "Install proper awsh v4 (awsh-tui + awdk + harness daemon) and connect to the hosted Aitherium platform.",
+      "params": [
+        {
+          "name": "DistroName",
+          "type": "s",
+          "enum": [],
+          "default": "awnix",
+          "mandatory": false,
+          "help": "WSL2 distro name on Windows to also provision with `awsh` and synced auth (default: 'awnix')."
+        },
+        {
+          "name": "InstallInWsl",
+          "type": "b",
+          "enum": [],
+          "default": "$true",
+          "mandatory": false,
+          "help": "Also run `https://a30.sh/awsh` inside `-DistroName` and sync `~/.aither/auth.json` into it (default: `$true`)."
+        },
+        {
+          "name": "Provider",
+          "type": "e",
+          "enum": [
+            "hosted",
+            "local"
+          ],
+          "default": "hosted",
+          "mandatory": false,
+          "help": "Default inference route for `awsh`: `'hosted'` (`https://gateway.aitherium.com/v1`, default)"
+        },
+        {
+          "name": "DefaultModel",
+          "type": "s",
+          "enum": [],
+          "default": "aitherzeal-35b",
+          "mandatory": false,
+          "help": "Default model ID written to `awsh` config (default: `'aitherzeal-35b'`)."
+        },
+        {
+          "name": "LocalPort",
+          "type": "n",
+          "enum": [],
+          "default": "8126",
+          "mandatory": false,
+          "help": "Local `awzeal-d` port used when `-Provider local` (default: 8126)."
+        },
+        {
+          "name": "SkipLogin",
+          "type": "b",
+          "enum": [],
+          "default": null,
+          "mandatory": false,
+          "help": "Skip interactive `adk login` (still installs `awsh` and verifies public hosted gateway health)."
+        },
+        {
+          "name": "ForceLogin",
+          "type": "b",
+          "enum": [],
+          "default": null,
+          "mandatory": false,
+          "help": "Re-run `adk login` even if an authenticated session is already present."
+        },
+        {
+          "name": "DryRun",
+          "type": "b",
+          "enum": [],
+          "default": null,
+          "mandatory": false,
+          "help": "Print every step without installing, logging in, or writing files."
+        }
+      ],
+      "configKeys": []
+    },
+    {
       "id": "0650",
       "name": "Sync-Observability",
       "category": "60-monitoring",
@@ -3363,6 +3725,10 @@
     {
       "name": "appliance-onboard",
       "file": "appliance-onboard.psd1"
+    },
+    {
+      "name": "awzeal-wsl",
+      "file": "awzeal-wsl.psd1"
     },
     {
       "name": "bootstrap-bonsai-device",

@@ -15,7 +15,7 @@
         1. queues `awrun submit --kind node-op --action fleet-join --node <id>
            --pin-sha256 <pin>` (the token is minted controller-side, bound to the
            node id, ttl 600; no token is passed in or printed),
-        2. drains it with AitherOS/dev/tools/awrun_node_op_worker.py --once,
+        2. drains it with the awrun node-op worker (--once),
         3. reads the run back: verdict, node status, approved.
 
     Exit codes (from 3268): 0 joined (or dry-run plan printed), 1 the controller

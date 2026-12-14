@@ -68,6 +68,20 @@ curl -fsSL https://raw.githubusercontent.com/Aitherium/AitherZero/main/bootstrap
 
 ### Install from Source
 
+One line in PowerShell fetches AitherZero, builds and imports it, and runs the
+`dev-workstation` playbook ([bootstrap.ps1](https://github.com/Aitherium/AitherZero/blob/main/bootstrap.ps1); read it first):
+
+```powershell
+irm a30.run/zero | iex
+```
+
+To move a Windows PC to [awnix](https://github.com/Aitherium/awnix) as a WSL distro (no reboot,
+no admin), use [Windows Goodbye](https://goodbyewindows.sh). `irm goodbyewindows.sh | iex` (short
+form: `irm a30.run/goodbye | iex`) installs straight away. From AitherZero,
+`Invoke-AitherWindowsGoodbye` prints the plan first and installs only with `-Execute`.
+
+Or clone AitherZero:
+
 ```bash
 git clone https://github.com/Aitherium/AitherZero.git
 cd AitherZero
