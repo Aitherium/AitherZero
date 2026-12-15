@@ -31,11 +31,12 @@ the [Aitherium](https://github.com/Aitherium) product suite — all from one fra
 
 AitherZero is a **PowerShell 7+ automation framework** designed to get you up and running with the Aitherium ecosystem. It is **not** a deployment tool for a monolithic backend — it's the setup and orchestration layer that helps you install, configure, and manage:
 
-| Product | What it is | Install with AitherZero |
+| Product | What it is | Install with AitherZero / a30.run |
 |---------|-----------|------------------------|
-| [**awnix**](https://github.com/Aitherium/awnix) | The Aither World's Linux (CentOS Stream 9 on x86_64/arm64, Fedora 42 bootc + Hyprland + NVIDIA GPU on ARM64 / DGX Spark, WSL2 via [Windows Goodbye](https://goodbyewindows.sh)) | `Invoke-AitherPlaybook dev-stack` |
+| [**AitherZeal-35B (`awzeal-d`)**](https://github.com/Aitherium/awzeal-core) | Native Rust Plane 1 GPU inference daemon + `128E` (12–16 GB) / `256E` (24 GB+) GGUFs inside clean `awnix` WSL2 (zero Docker) + live localhost & VRAM unload proof | `irm a30.run/zeal \| iex` (or `Invoke-AitherPlaybook awzeal-wsl`) |
+| [**awnix**](https://github.com/Aitherium/awnix) | The Aither World's Linux (CentOS Stream 9 on x86_64/arm64, Fedora 42 bootc + Hyprland + NVIDIA GPU on ARM64 / DGX Spark, WSL2 via [Windows Goodbye](https://goodbyewindows.sh)) | `irm a30.run/goodbye \| iex` (or `Invoke-AitherPlaybook dev-stack`) |
+| [**awsh v4 (`awsh-tui`)**](https://github.com/Aitherium/awsh-tui) | Unified 3-pane Aither TUI + `awdk` + persistent harness daemon (`:8363` Windows / `:8362` WSL2), wired to hosted `gateway.aitherium.com` & `mcp.aitherium.com` | `irm a30.run/awsh \| iex` / `curl -fsSL a30.sh/awsh \| sh` |
 | [**awdk**](https://github.com/Aitherium/awdk) | Agent Development Kit (`adk` CLI v4.0+, harness daemon, 2-way Antigravity bridge) | `Invoke-AitherPlaybook dev-stack` (or `pip install awdk`) |
-| [**awsh**](https://github.com/Aitherium/awsh) | Terminal shell (`@aitherium/awsh` v2.0+) with terminal avatars and multi-harness `awsh agent` | `Invoke-AitherPlaybook dev-stack` (or `npm i -g @aitherium/awsh`) |
 | [**aw* Brick Stack**](https://aitherium.github.io/) | Modular offline-first tools: `awrise`, `awgit`, `awm`, `awrelay`, `awdecide`, `awask`, `awrun`, `awfocus`, `awsettings`, `awmine`, `awbrain`, `awrtifact` | `Invoke-AitherPlaybook dev-stack` |
 | [**awnode**](https://github.com/Aitherium/awnode) | Lightweight MCP compute node — 30+ AI tools, runs standalone or mesh-connected | `Invoke-AitherPlaybook node-onboard` |
 
@@ -73,6 +74,21 @@ One line in PowerShell fetches AitherZero, builds and imports it, and runs the
 
 ```powershell
 irm a30.run/zero | iex
+```
+
+To run **AitherZeal-35B on native Rust `awzeal-d`** (Windows `awnix` WSL2 or Linux, auto-picking `128e` on 12–16 GB cards or `256e` on 24 GB+, plus proper `awsh` v4 wired to our hosted platform):
+
+```powershell
+# Windows (PowerShell 5.1 or 7+ — zero Docker):
+irm a30.run/zeal | iex
+
+# Or directly from AitherZero (with DryRun preview):
+Invoke-AitherPlaybook awzeal-wsl -DryRun
+```
+
+```bash
+# Linux / WSL2:
+curl -fsSL a30.sh/zeal | sh
 ```
 
 To move a Windows PC to [awnix](https://github.com/Aitherium/awnix) as a WSL distro (no reboot,
