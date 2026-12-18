@@ -8,17 +8,21 @@
   "status": "public",
   "adopt": "Run one numbered script and read what it says it did.",
   "pairs_with": [
+    "awdk",
+    "awsh",
+    "awnix",
+    "awrise",
     "awrecover"
   ],
   "includes": [],
   "metrics": {
     "files": {
-      "value": 1701,
-      "as_of": "2026-12-14T16:39:27-08:00"
+      "value": 1685,
+      "as_of": "2026-11-23T17:09:40Z"
     },
     "tests": {
-      "value": 52,
-      "as_of": "2026-12-14T16:39:27-08:00"
+      "value": 51,
+      "as_of": "2026-11-23T17:09:40Z"
     }
   }
 }
